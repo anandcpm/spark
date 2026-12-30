@@ -1,5 +1,214 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f9fd"><title>Build — Idea tracker</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"></head>
-<body><button class="shade" id="shade" aria-label="Close navigation" hidden></button><aside id="sidebar"><div class="brand"><img src="favicon.svg" alt=""><div>Build<span>From idea to reality.</span></div></div><nav id="nav"></nav><div class="sidebar-bottom"><button class="nav" id="export"> <i data-icon="download"></i> Export ideas</button><button class="nav" id="import"> <i data-icon="upload"></i> Import backup</button><input type="file" accept=".json,application/json" id="importFile" hidden><div class="profile"><span class="avatar">S</span><div>Local profile<small>My workspace</small></div></div></div></aside>
-<main><div class="top"><div class="heading"><button class="mobile icon-btn" id="menu" aria-label="Navigation"><i data-icon="menu"></i></button><div><h1 id="heading">All ideas</h1><p id="subtitle">A place for every possibility.</p></div></div><button class="primary" id="new"><i data-icon="plus"></i> New idea</button></div><section id="spaceCards" class="space-cards" aria-label="Spaces"></section>
-<div class="overview" id="overview"></div><div class="toolbar"><label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search ideas" aria-label="Search ideas"></label><div class="filters"><select id="stageFilter" aria-label="Filter status"><option value="">All statuses</option></select><select id="sort" aria-label="Sort ideas"><option value="updated">Recently updated</option><option value="title">Title A–Z</option><option value="priority">Priority</option></select></div><div class="view-switch" aria-label="View"><button id="listView" title="List" aria-label="List view"><i data-icon="list"></i></button><button id="boardView" title="Board" aria-label="Board view"><i data-icon="columns"></i></button></div></div><div id="items"></div><div class="foot"><span><i data-icon="shield"></i> Private workspace · saved on this device</span><button id="markdown" class="text-btn">Export Markdown</button></div></main>
-<dialog id="editor"><form id="form"><div class="dialog-head"><div><h2 id="editorTitle">New idea</h2><p>Capture a thought, or develop it into a plan.</p></div><button type="button" class="icon-btn" id="close" aria-label="Close"><i data-icon="x"></i></button></div><div class="dialog-body"><label class="field">Idea title<input name="title" placeholder="What could you create?" required maxlength="250"></label><div class="field-grid"><label class="field">Space<select name="space"><option>Personal</option><option>Work</option><option>Business</option></select></label><label class="field">Category<input name="category" placeholder="e.g. Research" list="categories" maxlength="100"><datalist id="categories"></datalist></label><label class="field">Status<select name="stage" id="stageInput"></select></label><label class="field">Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label></div><label class="field">One-line vision<textarea name="summary" rows="2" placeholder="Why this idea matters"></textarea></label><div class="tabs"><button type="button" class="tab selected" data-tab="notes">Notes</button><button type="button" class="tab" data-tab="prd">Lean PRD</button><button type="button" class="tab" data-tab="resources">Resources</button></div><div class="panel" data-panel="notes"><label class="field">Notes & next steps<textarea name="notes" rows="7" placeholder="Problem, possibilities, next steps…"></textarea></label><label class="field">Tags<input name="tags" placeholder="Comma-separated tags"></label></div><div class="panel" data-panel="prd" hidden><div class="prd-actions"><button type="button" class="text-btn" id="template">Insert lean PRD template</button><button type="button" class="text-btn" id="downloadPrd">Download .md</button></div><label class="field">PRD (Markdown)<textarea name="prd" rows="12" placeholder="Add your lean product requirements document…"></textarea></label></div><div class="panel" data-panel="resources" hidden><label class="field">Links (one per line)<textarea name="links" rows="4" placeholder="https://…"></textarea></label><div id="linkPreview"></div><label class="field">Attach a file <input id="attachment" type="file" multiple><small>Up to 1 MB per file, stored in this browser.</small></label><div id="attachments"></div></div><label class="pin"><input name="star" type="checkbox"> Pin as important</label></div><div class="dialog-foot"><button type="button" class="danger" id="delete"><i data-icon="trash"></i> Delete</button><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit" id="save">Save idea</button></div></form></dialog><div id="toast" role="status" aria-live="polite"></div><script src="seed.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f9fd" />
+    <title>Spark — Idea-to-reality tracker</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button
+      class="shade"
+      id="shade"
+      aria-label="Close navigation"
+      hidden
+    ></button>
+    <aside id="sidebar">
+      <div class="brand">
+        <img src="favicon.svg" alt="" />
+        <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom">
+        <button class="nav" id="export">
+          <i data-icon="download"></i> Export ideas</button
+        ><button class="nav" id="import">
+          <i data-icon="upload"></i> Import backup</button
+        ><input
+          type="file"
+          accept=".json,application/json"
+          id="importFile"
+          hidden
+        />
+        <div class="profile">
+          <span class="avatar">S</span>
+          <div>Local profile<small>My workspace</small></div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <div class="heading">
+          <button class="mobile icon-btn" id="menu" aria-label="Navigation">
+            <i data-icon="menu"></i>
+          </button>
+          <div>
+            <h1 id="heading">All ideas</h1>
+            <p id="subtitle">A place for every possibility.</p>
+          </div>
+        </div>
+        <button class="primary" id="new">
+          <i data-icon="plus"></i> New idea
+        </button>
+      </div>
+      <section
+        id="spaceCards"
+        class="space-cards"
+        aria-label="Spaces"
+      ></section>
+      <div class="overview" id="overview"></div>
+      <div class="toolbar">
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            id="search"
+            type="search"
+            placeholder="Search ideas"
+            aria-label="Search ideas"
+        /></label>
+        <div class="filters">
+          <select id="stageFilter" aria-label="Filter status">
+            <option value="">All statuses</option></select
+          ><select id="sort" aria-label="Sort ideas">
+            <option value="updated">Recently updated</option>
+            <option value="title">Title A–Z</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+        <div class="view-switch" aria-label="View">
+          <button id="listView" title="List" aria-label="List view">
+            <i data-icon="list"></i></button
+          ><button id="boardView" title="Board" aria-label="Board view">
+            <i data-icon="columns"></i>
+          </button>
+        </div>
+      </div>
+      <div id="items"></div>
+      <div class="foot">
+        <span
+          ><i data-icon="shield"></i> Private workspace · saved on this
+          device</span
+        ><button id="markdown" class="text-btn">Export Markdown</button>
+      </div>
+    </main>
+    <dialog id="editor">
+      <form id="form">
+        <div class="dialog-head">
+          <div>
+            <h2 id="editorTitle">New idea</h2>
+            <p>Capture a thought, or develop it into a plan.</p>
+          </div>
+          <button type="button" class="icon-btn" id="close" aria-label="Close">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <label class="field"
+            >Idea title<input
+              name="title"
+              placeholder="What could you create?"
+              required
+              maxlength="250"
+          /></label>
+          <div class="field-grid">
+            <label class="field"
+              >Space<select name="space">
+                <option>Personal</option>
+                <option>Work</option>
+                <option>Business</option>
+              </select></label
+            ><label class="field"
+              >Category<input
+                name="category"
+                placeholder="e.g. Research"
+                list="categories"
+                maxlength="100" /><datalist id="categories"></datalist></label
+            ><label class="field"
+              >Status<select name="stage" id="stageInput"></select></label
+            ><label class="field"
+              >Priority<select name="priority">
+                <option>Normal</option>
+                <option>High</option>
+                <option>Low</option>
+              </select></label
+            >
+          </div>
+          <label class="field"
+            >One-line vision<textarea
+              name="summary"
+              rows="2"
+              placeholder="Why this idea matters"
+            ></textarea>
+          </label>
+          <div class="tabs">
+            <button type="button" class="tab selected" data-tab="notes">
+              Notes</button
+            ><button type="button" class="tab" data-tab="prd">Lean PRD</button
+            ><button type="button" class="tab" data-tab="resources">
+              Resources
+            </button>
+          </div>
+          <div class="panel" data-panel="notes">
+            <label class="field"
+              >Notes & next steps<textarea
+                name="notes"
+                rows="7"
+                placeholder="Problem, possibilities, next steps…"
+              ></textarea></label
+            ><label class="field"
+              >Tags<input name="tags" placeholder="Comma-separated tags"
+            /></label>
+          </div>
+          <div class="panel" data-panel="prd" hidden>
+            <div class="prd-actions">
+              <button type="button" class="text-btn" id="template">
+                Insert lean PRD template</button
+              ><button type="button" class="text-btn" id="downloadPrd">
+                Download .md
+              </button>
+            </div>
+            <label class="field"
+              >PRD (Markdown)<textarea
+                name="prd"
+                rows="12"
+                placeholder="Add your lean product requirements document…"
+              ></textarea>
+            </label>
+          </div>
+          <div class="panel" data-panel="resources" hidden>
+            <label class="field"
+              >Links (one per line)<textarea
+                name="links"
+                rows="4"
+                placeholder="https://…"
+              ></textarea>
+            </label>
+            <div id="linkPreview"></div>
+            <label class="field"
+              >Attach a file
+              <input id="attachment" type="file" multiple /><small
+                >Up to 1 MB per file, stored in this browser.</small
+              ></label
+            >
+            <div id="attachments"></div>
+          </div>
+          <label class="pin"
+            ><input name="star" type="checkbox" /> Pin as important</label
+          >
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="danger" id="delete">
+            <i data-icon="trash"></i> Delete</button
+          ><button type="button" class="secondary" id="cancel">Cancel</button
+          ><button class="primary" type="submit" id="save">Save idea</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="seed.js"></script>
+    <script src="backup.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
