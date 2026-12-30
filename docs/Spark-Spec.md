@@ -114,7 +114,7 @@ type IdeaMomentum = {
 };
 ```
 
-Integrate fields into the existing idea model or separate owner-scoped related table, with defaults for legacy records. Increment backup format to version 2 when these fields are written; keep v1 import compatibility and default absent fields without changing existing notes. Retain created/updated timestamps and document manual merge behavior. Keep result links distinct from general resources.
+Integrate fields into the existing idea model, with defaults for legacy records. Increment backup format to version 2 when these fields are written; keep v1 import compatibility and default absent fields without changing existing notes. Retain created/updated timestamps and document manual merge behavior. Keep result links distinct from general resources.
 
 ### Interaction contracts
 
