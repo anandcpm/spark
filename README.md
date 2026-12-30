@@ -19,7 +19,7 @@ Use **Export ideas** on the original site and keep the JSON file private. Back u
 
 ## Development
 
-The baseline comes from Sites revision `4fe306d` with an empty seed, no hosting identity and a generic profile. See [product requirements](docs/Spark-PRD.md) and [engineering spec](docs/Spark-Spec.md) for sanitized reference copies. Cloud persistence and momentum features are proposals.
+The baseline comes from Sites revision `4fe306d` with an empty seed, no hosting identity and a generic profile. See [product requirements](docs/Spark-PRD.md) and [engineering spec](docs/Spark-Spec.md) for sanitized reference copies. See the [GitHub Pages release procedure](docs/Spark-Spec.md#6-p1--github-pages-release-procedure) before publishing. A private repository can serve a public site. Records remain browser-local.
 
 Run with a recent Node.js version.
 

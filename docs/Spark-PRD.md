@@ -6,7 +6,7 @@
 |---|---|
 | Product category | Idea-to-reality tracker |
 | Portfolio | Anew — Everyday life, reimagined. |
-| Version | 1.2 · December 30, 2026 |
+| Version | 1.3 · December 30, 2026 |
 | Status | Working hosted MVP; next release proposed |
 
 ## 1. Vision
@@ -58,16 +58,16 @@ Design: familiar Tandem-inspired sidebar, pastel space cards, clean grouped list
 - **Momentum:** Optional next action, desired outcome, progress update and links to execution artifacts (e.g., GitHub, Tandem, specs); show these in a simple idea detail view. No duplicate task backlog.
 - **Realization:** Record what shipped or changed, links to the result, completion date and lessons learned. Show a lightweight review of active, stalled and realized ideas; define staleness with the user rather than imposing a fixed scoring model.
 - **Review:** Category management and optional archive; a weekly review experience that highlights ideas worth revisiting, without requiring all ideas to move forward.
-- **Reliable data:** Private authenticated cross-device persistence, localStorage migration, safe attachment storage, robust backup/restore, and regression tests. Supabase is proposed for consistency with Tandem; confirm architecture and hosting before implementing.
+- **Reliable data:** Host static assets on GitHub Pages. Keep records and attachments in browser storage with manual JSON backup and restore.
 
-Acceptance: an idea can move from capture to realization with the initial context preserved, an optional next action visible, and a record of the realized outcome. Users can choose to defer ideas. Migration preserves all existing data, and authenticated users cannot access one another's records.
+Acceptance: an idea can move from capture to realization with the initial context preserved, an optional next action visible, and a record of the realized outcome. Users can choose to defer ideas. Manual transfer preserves records and attachments.
 
 ## 6. Success measures (proposed; not measured)
 
 - Capture a title-only idea in under 15 seconds; retrieve a known idea in under 10 seconds.
 - 100% record and PRD preservation through backup/restore and migration.
 - During weekly reviews, evaluate meaningful movement: ideas clarified, advanced, deferred or realized; avoid rewarding idea volume alone.
-- For the next release, verify cross-device sync, isolation and restore before adoption.
+- For the next release, verify manual transfer and restore in a fresh browser profile before adoption.
 
 ## 7. Scope and guardrails
 
@@ -77,8 +77,6 @@ Private records omitted from this repository copy. Preserve all original records
 
 Do not expose those records or embedded PRDs in public source, demo data, or static bundles. No mandatory collaboration, task-management duplication, telemetry or workflow automation. Future AI-assisted refinement, PRD generation, version history and MCP capture are exploratory; user consent and editable previews are required for AI changes.
 
-## 8. Codex handoff
+## 8. Engineering handoff
 
-Keep the existing baseline and preserve user data. First restore the Spark product name, use the tagline “Ideas in motion.” and product category “Idea-to-reality tracker,” and preserve the existing origin and legacy storage key, then prioritize secure persistence and the proposed idea-to-reality enhancements. See Build-Spec.md for the existing technical baseline and migration checklist; it has not yet been revised for these new requirements.
-
-Spark is part of **Anew**, the parent brand; Spark retains its own identity and roadmap. The product may carry the signature “by Anew.”
+See the [engineering spec](Spark-Spec.md) for GitHub Pages deployment, visibility checks and manual migration.

@@ -1,15 +1,12 @@
 # Spark — Engineering Specification & Codex Handoff
 
-Version 1.1 | December 30, 2026 | Product source of truth: Spark-PRD.md v1.2
+Version 1.2 · [Product requirements](Spark-PRD.md)
 
-**Spark by Anew — Ideas in motion.**  
-Product category: Idea-to-reality tracker.
+**Spark by Anew — Ideas in motion.**
 
-## 1. Mission for Codex
+## 1. Repository and scope
 
-Spark is the approved name of the idea-to-reality tracker in the Anew portfolio. The hosted prototype was previously branded Build; restore Spark without losing data. Start by establishing a faithful, reproducible baseline, then iterate in small reviewed commits. Use the existing code if supplied; do not rewrite the UI or replace the persistence layer without approval. The PRD defines intent and priorities; this document defines implementation details.
-
-**Reference hosted app:** https://[private-host] (private; legacy slug intentionally retained to preserve browser-local data). Do not confuse the hosted Sites source repository with a GitHub repository. A GitHub repo named `spark` is a proposed destination, not a verified existing repo.
+[anandcpm/spark](https://github.com/anandcpm/spark) is private. The repository restores Spark branding and retains the original static UI and storage contract. GitHub Pages is the planned hosting target. This document describes a future release. The original Sites deployment remains independent.
 
 ## 2. Last verified hosted source baseline (December 30, 2026)
 
@@ -67,42 +64,34 @@ Defaults: Personal unless space context selected; Captured unless lane/Realized 
 - Modal: Title, Space, Category, Status, Priority, Vision, Notes/Lean PRD/Resources tabs; tag input; pin; save/cancel/delete. Save is explicit. PRD template contains problem, target users, proposed solution, MVP scope, success metrics, risks/questions and next steps.
 - Brand: **Spark — Ideas in motion.** Include a subtle “by Anew” signature and a simple lightbulb or spark icon. Keep blue #325deb, text #172139, light sidebar #f7f9fd; pastel Personal blue, Work peach, Business lavender. Responsive and keyboard accessible; clear focus; use native dialog, accessible labels, readable fonts. Avoid decorative complexity.
 
-## 5. Local baseline and repo delivery
+## 5. Local development
 
-1. Obtain authorized source checkout or export from Sites; do not scrape user data from the live page. Inspect repo, status and existing README/AGENTS.md.
-2. If source not supplied, ask for it or create a faithful clean-room baseline based on this spec; distinguish that from a direct source export.
-3. Add a README with local run steps and a `docs/` folder with PRD/spec. Keep hosting identity and platform-only metadata out of a new external repo unless deliberately hosting through Sites.
-4. Replace private seed records with synthetic examples or empty seed in any new external repository or deployment, even if the repo is private. Keep real seed content in an encrypted/private user backup instead. Do not commit authentication secrets, `.env`, tokens or personal data.
-5. Serve locally with `python3 -m http.server 8000 -d dist` then open http://localhost:8000. Use a fresh browser profile or backed-up data for QA. Run `node --check dist/app.js` and `node --check dist/seed.js`.
-6. If GitHub is desired, confirm the intended repository/visibility first; prefer private. Commit baseline before subsequent changes. Do not publish or provision external infrastructure without explicit instruction.
+Run `python3 -m http.server 8417 --bind 127.0.0.1 -d dist` and open http://127.0.0.1:8417/. Use a clean browser profile and synthetic fixtures. Keep the seed empty and exclude backups, credentials and Sites metadata from Git.
 
-## 6. Proposed P1 architecture (not implemented)
+## 6. P1 — GitHub Pages release procedure
 
-Recommended: Vercel for frontend hosting and Supabase Auth, Postgres and private Storage for cross-device persistence, following Tandem's broad architectural pattern where practical. These are proposed choices, not provisioned services. Inspect actual repository conventions and get approval before creating infrastructure. Keep vanilla JS if adequate; move to a framework only if justified.
+**Privacy decision.** Keep the repository private. Personal private repositories require GitHub Pro or another eligible plan. Assume the published app and every file it serves are public. If Pages is unavailable or the app must be access-controlled, stop before publishing and keep using the local version.
 
-```
-Vercel-hosted browser UI
-  ├─ Supabase Auth (sign-in and session token)
-  ├─ Supabase database API → Postgres (owner-scoped RLS)
-  └─ Supabase Storage API → private attachment bucket
-```
+Pages serves static files. Ideas and attachments stay in browser localStorage. There is no application login, hosted database, server backup or automatic device sync. Other projects served from the same scheme, host and port share storage access even under different paths. Use a dedicated trusted origin before importing sensitive data if other projects share the host.
 
-- Auth: use supported sign-in method, per-user isolation; no shared workspace until separately designed. Browser holds only public client configuration. Service-role credentials never enter client code.
-- Database: `ideas` table with `id text`, `owner_id uuid`, title/space/category/stage/priority/star/summary/notes/tags/prd/links, created_at and updated_at. Primary or unique key (owner_id,id); foreign key owner_id to auth user. Attachment rows must reference the parent through a composite foreign key (owner_id, idea_id) so metadata cannot link across accounts. Check allowed enum values, nonblank trimmed title, and field limits; timestamps normalized to UTC with legacy date precision documented.
-- Files: `idea_attachments` metadata (owner_id, idea_id, attachment ID, filename, MIME, bytes, object key, timestamps); private bucket with owner-prefixed object names, owner-based access policies, safe downloads. Validate type/size, sanitize filenames, avoid executing user-provided HTML. Define deletion and orphan cleanup behavior.
-- RLS on all user-owned rows: authenticated user can read/create/update/delete only their own records; INSERT/UPDATE checks verify owner_id. Authorize SELECT/DELETE via USING (auth.uid() = owner_id), INSERT via WITH CHECK, and UPDATE via both USING and WITH CHECK; deny anonymous access. Apply analogous owner/path policies to the private bucket. Test with two independently authenticated users, including direct API attempts and storage paths. No public access to private work content.
-- Persistence abstraction: `listIdeas()`, `createIdea(idea)`, `updateIdea(id, patch, version)`, `deleteIdea(id)`, `exportBackup()`, `importBackup()`. Start with local adapter; add remote adapter behind same contract. Never silently fall back to stale local data on sync failure. Use explicit error, retry and conflict handling.
-- Concurrent updates: optimistic revision or conditional updated_at, reject conflicting writes with reload/reconcile UI. No last-write-wins without user-visible behavior.
-- Deployment decision: propose Vercel frontend hosting with Supabase authentication and database authorization. Keep the application shell free of private data; require authentication before fetching records. Select a sign-in method and redirect origins after inspecting actual Tandem conventions. Configure only public Supabase URL and publishable/anon client key in the frontend; keep server-only secrets off the frontend. Document local, preview and production redirect configuration, and separate test from production data. Do not treat GitHub Pages or a private Git repo as private runtime. Validate authorization in database and object storage regardless of host.
+### First deployment
 
-## 7. Migration and compatibility plan
+1. Confirm the plan supports Pages from a private repository and approve public access to the static app. In [repository settings](https://github.com/anandcpm/spark/settings/pages), choose **Pages → Build and deployment → Source → GitHub Actions**.
+2. Create `.github/workflows/pages.yml` using GitHub’s [static Pages workflow guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Start with `workflow_dispatch` only. Restrict deployment to `refs/heads/main` and use a single Pages concurrency group.
+3. In the build job grant `contents: read`, check out the selected commit, set up Node 24, and run `node --check` on each JavaScript file in `dist/` followed by `node --test`. Fail the job on any error. No dependency install or bundle step is required.
+4. Check that `dist/index.html` references assets with relative URLs under the project path. Inspect the empty seed and asset list. Use `actions/configure-pages` and `actions/upload-pages-artifact` with path `./dist`. Never upload the repository root or documentation.
+5. Make the deploy job depend on the build. Grant `pages: write` and `id-token: write`, select environment `github-pages`, run `actions/deploy-pages` with step ID `deployment`, and set the environment URL to `${{ steps.deployment.outputs.page_url }}`. Use supported action releases from GitHub's current template.
+6. Merge the reviewed workflow into main. In **Actions**, select the workflow and choose **Run workflow → main**. Check both job logs and use the returned URL. The expected default is https://anandcpm.github.io/spark/. Verify HTTPS and complete the P1 checklist before moving data.
+7. For subsequent releases, rerun the workflow on reviewed main. Record the deployed commit. To roll back, revert the regression on main and run the workflow again. Export data first and verify schema compatibility. Rolling back files does not restore browser records. To take the site offline use **Settings → Pages → Unpublish site**.
 
-1. On current hosted origin, export JSON backup with all existing ideas and attachments; retain it unchanged.
-2. Account sign-in on new deployment; show explicit import workflow, preview counts, select file, confirm.
-3. Validate envelope/schema, record IDs, enum values and safe field types; preserve notes, Markdown, tags and links. Reject malformed rows and duplicate IDs within batch with clear diagnostics before writes. Never execute imported data.
-4. For owner-scoped matching IDs, show merge plan; preserve other ideas. Upload attachments privately, preserving metadata. Handle partial failures with retry/rollback and report them.
-5. Verify per-space counts, IDs, PRD text, status, attachments, links and a second-device login. Export remote state and perform a restore dry run.
-6. Retain legacy backup until verification; do not clear original localStorage. Keep existing URL for backwards compatibility. If a new origin is desired, migrate via explicit import/export.
+See [GitHub Pages publishing sources and plan requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## 7. Manual migration and recovery
+
+1. On the original Sites or local origin, choose **Export ideas**. Keep the JSON private and unchanged. Back up any existing destination data separately.
+2. On the verified destination, select **Import backup**. Spark accepts legacy bare arrays or v1 envelopes. Invalid batches and duplicate IDs must fail before writing. Confirm the merge only if matching IDs should be replaced. Unrelated IDs remain.
+3. Reload and compare counts by space, IDs, PRDs, links and downloaded attachments. Export again and test restoration in a fresh profile. Keep the original data until verified.
+4. For another device repeat the transfer manually. Avoid concurrent edits because import replaces matching records without conflict resolution. On quota failure preserve the source backup and retry with sufficient browser storage.
 
 ## 8. Proposed P2 — idea-to-reality enhancements
 
@@ -125,7 +114,7 @@ type IdeaMomentum = {
 };
 ```
 
-Integrate fields into the existing idea model or separate owner-scoped related table, with defaults for legacy records. Increment backup format to version 2 when these fields are written; keep v1 import compatibility and default absent fields without changing existing notes. Retain created/updated timestamps and use updated revision for concurrent writes. Keep result links distinct from general resources.
+Integrate fields into the existing idea model or separate owner-scoped related table, with defaults for legacy records. Increment backup format to version 2 when these fields are written; keep v1 import compatibility and default absent fields without changing existing notes. Retain created/updated timestamps and document manual merge behavior. Keep result links distinct from general resources.
 
 ### Interaction contracts
 
@@ -147,40 +136,28 @@ AI-assisted elaboration, automated scoring/notifications, version history, share
 ## 9. Testing and acceptance checklist
 
 ### P0 regression
-- [ ] Spark brand, title, tagline, portfolio attribution, favicon and export filenames display correctly; URL and storage key unchanged.
+- [ ] Spark brand, title, tagline, portfolio attribution, favicon and export filenames display correctly; original site untouched and storage key unchanged.
 - [ ] Valid existing stored array loads without seed duplication; empty stored array remains empty.
 - [ ] Create title-only idea in each space, edit summary/category/notes/tags, reload and verify.
 - [ ] Filter/search including PRD content, star, priority sort, category grouping, list/board, status change.
-- [ ] Create/modify/download Markdown PRD; confirm original two private drafts remain intact.
+- [ ] Create/modify/download Markdown PRD; verify synthetic drafts survive a round trip.
 - [ ] Add/remove/download allowed attachment; reject oversized file; quota failure shows warning and retains previous data.
 - [ ] Export/import JSON preserves records; old Spark and Build backups import; invalid backup does not overwrite data.
 - [ ] Confirm delete and cancel; verify mobile navigation, narrow layout, keyboard focus and form labels.
 - [ ] No personal or work content in public assets, logs or tests.
 
 ### P1 release gate
-- [ ] Two-account RLS/storage isolation and negative-access tests (read/write/delete).
-- [ ] Cross-device sync, reload, logout, session expiry and failed-network handling.
-- [ ] Migration backup, counts, record and attachment round trip, retries and conflict handling.
-- [ ] No secret in repository, browser bundle or logs; private deployment verified.
-- [ ] Document setup, environment variables, migrations, release/rollback and backup procedure.
+- [ ] Confirm private repo visibility, eligible plan and approved site audience.
+- [ ] Verify only the intended static assets are published, with no private records.
+- [ ] Test HTTPS, project-path asset loading, refresh and mobile navigation.
+- [ ] Exercise P0 with synthetic data and verify storage survives a redeploy.
+- [ ] Test backup restoration in another profile, invalid imports, quota failure and rollback.
 
 ### P2 release gate
 - [ ] Existing title-only, notes-only and PRD-heavy ideas remain editable.
-- [ ] Next action, desired outcome and progress are optional, searchable and preserved across refresh and devices.
+- [ ] Next action, desired outcome and progress are optional, searchable and preserved across reloads and manual backup transfers.
 - [ ] Flexible stage transitions work; realizing and reopening preserve notes and result details.
 - [ ] Archive/restore is non-destructive; active and realized review counts are correct.
 - [ ] V2 backup includes new fields; V1 fixtures import without data loss; unsupported versions fail safely.
-- [ ] Category changes stay within the selected space, and user isolation is maintained.
+- [ ] Category changes stay within the selected space, and preserve unrelated ideas.
 - [ ] Review thresholds are user-configured; no invented scoring or automatic AI changes.
-
-## 10. Implementation sequence for Codex
-
-1. Inspect existing repo; record baseline and identify any gaps against verified MVP. Do not assume code is present locally.
-2. Propose a short plan and decisions; deliver only P0 unless asked to implement P1.
-3. Version baseline (e.g., tag v0.1.0). Test, then commit changes separately with clear messages.
-4. For P1, propose DB/RLS migration, auth and storage architecture; get approval before provisioning or deployment.
-5. Build and test adapter + migration behind original UI. Release only after acceptance gates.
-6. Implement P2 momentum, realization and review in bounded increments only after P1 stability or explicit approval of a local-first variation. Keep v1 imports and version 2 backups covered.
-7. P3 remains out of scope until prioritized.
-8. End with changed files, commands, tests passed/failed, known limitations and remaining decisions.
-
