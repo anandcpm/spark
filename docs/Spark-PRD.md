@@ -58,7 +58,7 @@ Design: familiar Tandem-inspired sidebar, pastel space cards, clean grouped list
 - **Momentum:** Optional next action, desired outcome, progress update and links to execution artifacts (e.g., GitHub, Tandem, specs); show these in a simple idea detail view. No duplicate task backlog.
 - **Realization:** Record what shipped or changed, links to the result, completion date and lessons learned. Show a lightweight review of active, stalled and realized ideas; define staleness with the user rather than imposing a fixed scoring model.
 - **Review:** Category management and optional archive; a weekly review experience that highlights ideas worth revisiting, without requiring all ideas to move forward.
-- **Reliable data:** Host static assets on GitHub Pages. Keep records and attachments in browser storage with manual JSON backup and restore.
+- **Reliable data:** Host static assets on GitHub Pages. Store records and attachments in private Supabase workspaces with email/password authentication and JSON backup and restore.
 
 Acceptance: an idea can move from capture to realization with the initial context preserved, an optional next action visible, and a record of the realized outcome. Users can choose to defer ideas. Manual transfer preserves records and attachments.
 
@@ -67,11 +67,11 @@ Acceptance: an idea can move from capture to realization with the initial contex
 - Capture a title-only idea in under 15 seconds; retrieve a known idea in under 10 seconds.
 - 100% record and PRD preservation through backup/restore and migration.
 - During weekly reviews, evaluate meaningful movement: ideas clarified, advanced, deferred or realized; avoid rewarding idea volume alone.
-- For the next release, verify manual transfer and restore in a fresh browser profile before adoption.
+- For the next release, verify cross-device persistence and restore in a fresh browser profile before adoption.
 
 ## 7. Scope and guardrails
 
-Current data is browser-local, not automatically synced or backed up; clearing site data can erase changes, and storage quota limits attachments. Export JSON before migration. Preserve existing origin and storage key until migration is explicitly planned.
+Legacy data is browser-local, not automatically synced or backed up; clearing site data can erase changes, and storage quota limits attachments. Export JSON before migration. Preserve existing origin and storage key until migration is explicitly planned.
 
 Private records omitted from this repository copy. Preserve all original records during migration.
 

@@ -935,3 +935,47 @@ dialog form {
   font-weight: 500;
   color: #586984;
 }
+#gate {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  background: #f7f9fd;
+}
+.auth-card {
+  width: min(100%, 390px);
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 14px 50px #1721390c;
+}
+.auth-card .brand {
+  margin: 0 0 32px;
+}
+.auth-card h1 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+#login {
+  display: grid;
+  gap: 18px;
+}
+#authMessage {
+  font-size: 14px;
+  color: #52617b;
+  line-height: 1.5;
+}
+#authMessage:empty {
+  display: none;
+}
+#account {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+#avatar {
+  flex-shrink: 0;
+}
+#logout {
+  padding: 8px 0 0;
+}
