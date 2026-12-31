@@ -6,7 +6,7 @@ Version 1.2 · [Product requirements](Spark-PRD.md)
 
 ## 1. Repository and scope
 
-[anandcpm/spark](https://github.com/anandcpm/spark) is private. The repository restores Spark branding and retains the original static UI and storage contract. GitHub Pages is the planned hosting target. This document describes a future release. The original Sites deployment remains independent.
+[anandcpm/spark](https://github.com/anandcpm/spark) is public. The repository restores Spark branding and retains the original static UI and storage contract. GitHub Pages hosts the [public app](https://anandcpm.github.io/spark/). The original Sites deployment remains independent.
 
 ## 2. Last verified hosted source baseline (December 30, 2026)
 
@@ -23,7 +23,7 @@ dist/
 ```
 
 - Browser: plain HTML/CSS/JavaScript; no server endpoints, authentication SDK, backend database or AI API.
-- Current deployment is owner-private; browser localStorage persists records on the current origin.
+- The original Sites deployment is owner-private; browser localStorage persists records on the current origin.
 - Internal key: `spark-ideas-v1` — KEEP EXACTLY for rebrand compatibility. The key is implementation detail, not a brand label.
 - Initial data from `window.SPARK_SEED`; existing valid stored arrays (including empty arrays) take precedence. Export before clearing browser data.
 - Existing backup envelope: `{ "version": 1, "ideas": [...] }`; import also accepts bare arrays and merges by ID. Both old Spark and Build JSON backups must remain importable in Spark.
@@ -70,19 +70,17 @@ Run `python3 -m http.server 8417 --bind 127.0.0.1 -d dist` and open http://127.0
 
 ## 6. P1 — GitHub Pages release procedure
 
-**Privacy decision.** Keep the repository private. Personal private repositories require GitHub Pro or another eligible plan. Assume the published app and every file it serves are public. If Pages is unavailable or the app must be access-controlled, stop before publishing and keep using the local version.
+**Visibility.** Source, commit history, workflow logs and published assets are public. Never commit real ideas or backups.
 
 Pages serves static files. Ideas and attachments stay in browser localStorage. There is no application login, hosted database, server backup or automatic device sync. Other projects served from the same scheme, host and port share storage access even under different paths. Use a dedicated trusted origin before importing sensitive data if other projects share the host.
 
-### First deployment
+### Deployment and rollback
 
-1. Confirm the plan supports Pages from a private repository and approve public access to the static app. In [repository settings](https://github.com/anandcpm/spark/settings/pages), choose **Pages → Build and deployment → Source → GitHub Actions**.
-2. Create `.github/workflows/pages.yml` using GitHub’s [static Pages workflow guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Start with `workflow_dispatch` only. Restrict deployment to `refs/heads/main` and use a single Pages concurrency group.
-3. In the build job grant `contents: read`, check out the selected commit, set up Node 24, and run `node --check` on each JavaScript file in `dist/` followed by `node --test`. Fail the job on any error. No dependency install or bundle step is required.
-4. Check that `dist/index.html` references assets with relative URLs under the project path. Inspect the empty seed and asset list. Use `actions/configure-pages` and `actions/upload-pages-artifact` with path `./dist`. Never upload the repository root or documentation.
-5. Make the deploy job depend on the build. Grant `pages: write` and `id-token: write`, select environment `github-pages`, run `actions/deploy-pages` with step ID `deployment`, and set the environment URL to `${{ steps.deployment.outputs.page_url }}`. Use supported action releases from GitHub's current template.
-6. Merge the reviewed workflow into main. In **Actions**, select the workflow and choose **Run workflow → main**. Check both job logs and use the returned URL. The expected default is https://anandcpm.github.io/spark/. Verify HTTPS and complete the P1 checklist before moving data.
-7. For subsequent releases, rerun the workflow on reviewed main. Record the deployed commit. To roll back, revert the regression on main and run the workflow again. Export data first and verify schema compatibility. Rolling back files does not restore browser records. To take the site offline use **Settings → Pages → Unpublish site**.
+1. In [Pages settings](https://github.com/anandcpm/spark/settings/pages), select GitHub Actions as the publishing source.
+2. Review changes before pushing to main. Each push runs [Deploy Spark](../.github/workflows/pages.yml). To redeploy manually, choose [Run workflow](https://github.com/anandcpm/spark/actions/workflows/pages.yml) on main.
+3. The build checks JavaScript syntax, runs tests on Node 24 and verifies an empty seed. It stages only the six required assets from dist for upload. Only the deploy job can publish to the github-pages environment.
+4. Check both jobs and verify HTTPS, relative assets, reload and backup restoration with synthetic records at https://anandcpm.github.io/spark/.
+5. For rollback, export browser data, revert the regression on main and verify the new run. Redeployment cannot restore browser storage. To stop serving the app, disable the workflow and unpublish in Pages settings.
 
 See [GitHub Pages publishing sources and plan requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
@@ -147,7 +145,7 @@ AI-assisted elaboration, automated scoring/notifications, version history, share
 - [ ] No personal or work content in public assets, logs or tests.
 
 ### P1 release gate
-- [ ] Confirm private repo visibility, eligible plan and approved site audience.
+- [ ] Confirm the repository and published app are public.
 - [ ] Verify only the intended static assets are published, with no private records.
 - [ ] Test HTTPS, project-path asset loading, refresh and mobile navigation.
 - [ ] Exercise P0 with synthetic data and verify storage survives a redeploy.

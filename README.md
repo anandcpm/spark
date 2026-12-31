@@ -1,6 +1,8 @@
 # Spark by Anew
 Ideas in motion.
 
+[Open Spark](https://anandcpm.github.io/spark/) · [Deployments](https://github.com/anandcpm/spark/actions/workflows/pages.yml)
+
 A browser-local idea-to-reality tracker. Capture a title in Personal, Work or Business, then add notes, Markdown PRDs, links and files as needed. Use the list or six-stage board to revisit ideas.
 
 ## Run locally
@@ -19,7 +21,7 @@ Use **Export ideas** on the original site and keep the JSON file private. Back u
 
 ## Development
 
-The baseline comes from Sites revision `4fe306d` with an empty seed, no hosting identity and a generic profile. See [product requirements](docs/Spark-PRD.md) and [engineering spec](docs/Spark-Spec.md) for sanitized reference copies. See the [GitHub Pages release procedure](docs/Spark-Spec.md#6-p1--github-pages-release-procedure) before publishing. A private repository can serve a public site. Records remain browser-local.
+The baseline comes from Sites revision `4fe306d` with an empty seed, no hosting identity and a generic profile. See [product requirements](docs/Spark-PRD.md) and [engineering spec](docs/Spark-Spec.md) for sanitized reference copies. See the [GitHub Pages release procedure](docs/Spark-Spec.md#6-p1--github-pages-release-procedure) before publishing. Pushes to main automatically publish the static app. The repository and site are public. Records remain browser-local.
 
 Run with a recent Node.js version.
 
