@@ -1,12 +1,12 @@
 # Spark — Engineering Specification & Codex Handoff
 
-Version 1.2 · [Product requirements](Spark-PRD.md)
+Version 1.3 · [Product requirements](Spark-PRD.md)
 
 **Spark by Anew — Ideas in motion.**
 
 ## 1. Repository and scope
 
-[anandcpm/spark](https://github.com/anandcpm/spark) is public. The repository restores Spark branding and retains the original static UI and storage contract. GitHub Pages hosts the [public app](https://anandcpm.github.io/spark/). The original Sites deployment remains independent.
+[anandcpm/spark](https://github.com/anandcpm/spark) is public. The repository restores Spark branding and retains the original UI and v1 backup contract. GitHub Pages hosts the [public app](https://anandcpm.github.io/spark/). The original Sites deployment remains independent.
 
 ## 2. Last verified hosted source baseline (December 30, 2026)
 
@@ -66,13 +66,17 @@ Defaults: Personal unless space context selected; Captured unless lane/Realized 
 
 ## 5. Local development
 
-Run `python3 -m http.server 8417 --bind 127.0.0.1 -d dist` and open http://127.0.0.1:8417/. Use a clean browser profile and synthetic fixtures. Keep the seed empty and exclude backups, credentials and Sites metadata from Git.
+Run `npm ci`, `npm test` and `npm run build` with Node 24. Commit the generated bundle. Run `python3 -m http.server 8417 --bind 127.0.0.1 -d dist` and open http://127.0.0.1:8417/. Use a clean browser profile and synthetic fixtures. Keep the seed empty and exclude backups, credentials and Sites metadata from Git.
 
 ## 6. P1 — GitHub Pages release procedure
 
 **Visibility.** Source, commit history, workflow logs and published assets are public. Never commit real ideas or backups.
 
-Pages serves static files. Ideas and attachments stay in browser localStorage. There is no application login, hosted database, server backup or automatic device sync. Other projects served from the same scheme, host and port share storage access even under different paths. Use a dedicated trusted origin before importing sensitive data if other projects share the host.
+Pages serves the static client. Spark uses its own Supabase project. Email/password sessions persist in sessionStorage under spark.auth. All scripts on this Pages origin share the same trust boundary. Avoid unrelated untrusted projects on the same hostname. The public client key is not a secret.
+
+Apply [setup.sql](../database/setup.sql) separately. Direct table grants are revoked and RLS is enabled with no client policies. Only authenticated users can call spark_read and spark_save. The functions run with a fixed empty search path and determine the owner exclusively from auth.uid(). A private row contains one complete JSON array and a random revision. A mismatched revision rejects the whole change. No cloud failure falls back to local data.
+
+The document design keeps imports and attachments atomic. It transfers the entire array per save and is intended for small personal workspaces. Reload to refresh across devices. Keep public sign-ups and anonymous sign-ins disabled. Have an administrator create a confirmed account and verify two-user isolation before merging.
 
 ### Deployment and rollback
 
@@ -87,9 +91,9 @@ See [GitHub Pages publishing sources and plan requirements](https://docs.github.
 ## 7. Manual migration and recovery
 
 1. On the original Sites or local origin, choose **Export ideas**. Keep the JSON private and unchanged. Back up any existing destination data separately.
-2. On the verified destination, select **Import backup**. Spark accepts legacy bare arrays or v1 envelopes. Invalid batches and duplicate IDs must fail before writing. Confirm the merge only if matching IDs should be replaced. Unrelated IDs remain.
+2. Sign in. For same-origin browser migration select **Copy browser ideas** to skip existing IDs. For backups select **Import backup**. Spark accepts legacy bare arrays or v1 envelopes. Invalid batches and duplicate IDs must fail before writing. Confirm the merge only if matching IDs should be replaced. Unrelated IDs remain.
 3. Reload and compare counts by space, IDs, PRDs, links and downloaded attachments. Export again and test restoration in a fresh profile. Keep the original data until verified.
-4. For another device repeat the transfer manually. Avoid concurrent edits because import replaces matching records without conflict resolution. On quota failure preserve the source backup and retry with sufficient browser storage.
+4. Sign in on a second device, reload and confirm the same data. Check stale writes are rejected and signing out hides the workspace. Keep the source backup until verified.
 
 ## 8. Proposed P2 — idea-to-reality enhancements
 
@@ -133,7 +137,7 @@ AI-assisted elaboration, automated scoring/notifications, version history, share
 
 ## 9. Testing and acceptance checklist
 
-### P0 regression
+### Historical P0 regression (browser-only baseline)
 - [ ] Spark brand, title, tagline, portfolio attribution, favicon and export filenames display correctly; original site untouched and storage key unchanged.
 - [ ] Valid existing stored array loads without seed duplication; empty stored array remains empty.
 - [ ] Create title-only idea in each space, edit summary/category/notes/tags, reload and verify.
@@ -153,7 +157,7 @@ AI-assisted elaboration, automated scoring/notifications, version history, share
 
 ### P2 release gate
 - [ ] Existing title-only, notes-only and PRD-heavy ideas remain editable.
-- [ ] Next action, desired outcome and progress are optional, searchable and preserved across reloads and manual backup transfers.
+- [ ] Next action, desired outcome and progress are optional, searchable and preserved across devices and backup transfers.
 - [ ] Flexible stage transitions work; realizing and reopening preserve notes and result details.
 - [ ] Archive/restore is non-destructive; active and realized review counts are correct.
 - [ ] V2 backup includes new fields; V1 fixtures import without data loss; unsupported versions fail safely.

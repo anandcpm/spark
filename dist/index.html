@@ -9,90 +9,123 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <button
-      class="shade"
-      id="shade"
-      aria-label="Close navigation"
-      hidden
-    ></button>
-    <aside id="sidebar">
-      <div class="brand">
-        <img src="favicon.svg" alt="" />
-        <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
-      </div>
-      <nav id="nav"></nav>
-      <div class="sidebar-bottom">
-        <button class="nav" id="export">
-          <i data-icon="download"></i> Export ideas</button
-        ><button class="nav" id="import">
-          <i data-icon="upload"></i> Import backup</button
-        ><input
-          type="file"
-          accept=".json,application/json"
-          id="importFile"
-          hidden
-        />
-        <div class="profile">
-          <span class="avatar">S</span>
-          <div>Local profile<small>My workspace</small></div>
+    <section id="gate">
+      <div class="auth-card">
+        <div class="brand">
+          <img src="favicon.svg" alt="" />
+          <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
         </div>
+        <h1>Sign in to Spark</h1>
+        <form id="login" hidden>
+          <label class="field"
+            >Email<input
+              id="email"
+              type="email"
+              autocomplete="username"
+              required
+          /></label>
+          <label class="field"
+            >Password<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+          /></label>
+          <button id="signin" class="primary">Sign in</button>
+        </form>
+        <p id="authMessage" role="status">Opening your workspace…</p>
+        <button id="retry" class="primary" hidden>Retry</button>
+        <button id="leave" class="secondary" hidden>Sign out</button>
       </div>
-    </aside>
-    <main>
-      <div class="top">
-        <div class="heading">
-          <button class="mobile icon-btn" id="menu" aria-label="Navigation">
-            <i data-icon="menu"></i>
-          </button>
-          <div>
-            <h1 id="heading">All ideas</h1>
-            <p id="subtitle">A place for every possibility.</p>
+    </section>
+    <div id="workspace" hidden>
+      <button
+        class="shade"
+        id="shade"
+        aria-label="Close navigation"
+        hidden
+      ></button>
+      <aside id="sidebar">
+        <div class="brand">
+          <img src="favicon.svg" alt="" />
+          <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
+        </div>
+        <nav id="nav"></nav>
+        <div class="sidebar-bottom">
+          <button class="nav" id="export">
+            <i data-icon="download"></i> Export ideas</button
+          ><button class="nav" id="import">
+            <i data-icon="upload"></i> Import backup</button
+          ><input
+            type="file"
+            accept=".json,application/json"
+            id="importFile"
+            hidden
+          />
+          <button id="migrate" class="nav" hidden>Copy browser ideas</button>
+          <div class="profile">
+            <span class="avatar" id="avatar">S</span>
+            <div>
+              <span id="account"></span><small>Private workspace</small
+              ><button id="logout" class="text-btn">Sign out</button>
+            </div>
           </div>
         </div>
-        <button class="primary" id="new">
-          <i data-icon="plus"></i> New idea
-        </button>
-      </div>
-      <section
-        id="spaceCards"
-        class="space-cards"
-        aria-label="Spaces"
-      ></section>
-      <div class="overview" id="overview"></div>
-      <div class="toolbar">
-        <label class="search"
-          ><i data-icon="search"></i
-          ><input
-            id="search"
-            type="search"
-            placeholder="Search ideas"
-            aria-label="Search ideas"
-        /></label>
-        <div class="filters">
-          <select id="stageFilter" aria-label="Filter status">
-            <option value="">All statuses</option></select
-          ><select id="sort" aria-label="Sort ideas">
-            <option value="updated">Recently updated</option>
-            <option value="title">Title A–Z</option>
-            <option value="priority">Priority</option>
-          </select>
-        </div>
-        <div class="view-switch" aria-label="View">
-          <button id="listView" title="List" aria-label="List view">
-            <i data-icon="list"></i></button
-          ><button id="boardView" title="Board" aria-label="Board view">
-            <i data-icon="columns"></i>
+      </aside>
+      <main>
+        <div class="top">
+          <div class="heading">
+            <button class="mobile icon-btn" id="menu" aria-label="Navigation">
+              <i data-icon="menu"></i>
+            </button>
+            <div>
+              <h1 id="heading">All ideas</h1>
+              <p id="subtitle">A place for every possibility.</p>
+            </div>
+          </div>
+          <button class="primary" id="new">
+            <i data-icon="plus"></i> New idea
           </button>
         </div>
-      </div>
-      <div id="items"></div>
-      <div class="foot">
-        <span
-          ><i data-icon="shield"></i> Private workspace · saved on this
-          device</span
-        ><button id="markdown" class="text-btn">Export Markdown</button>
-      </div>
-    </main>
+        <section
+          id="spaceCards"
+          class="space-cards"
+          aria-label="Spaces"
+        ></section>
+        <div class="overview" id="overview"></div>
+        <div class="toolbar">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search ideas"
+              aria-label="Search ideas"
+          /></label>
+          <div class="filters">
+            <select id="stageFilter" aria-label="Filter status">
+              <option value="">All statuses</option></select
+            ><select id="sort" aria-label="Sort ideas">
+              <option value="updated">Recently updated</option>
+              <option value="title">Title A–Z</option>
+              <option value="priority">Priority</option>
+            </select>
+          </div>
+          <div class="view-switch" aria-label="View">
+            <button id="listView" title="List" aria-label="List view">
+              <i data-icon="list"></i></button
+            ><button id="boardView" title="Board" aria-label="Board view">
+              <i data-icon="columns"></i>
+            </button>
+          </div>
+        </div>
+        <div id="items"></div>
+        <div class="foot">
+          <span><i data-icon="shield"></i> Private workspace · Supabase</span
+          ><button id="markdown" class="text-btn">Export Markdown</button>
+        </div>
+      </main>
+    </div>
     <dialog id="editor">
       <form id="form">
         <div class="dialog-head">
