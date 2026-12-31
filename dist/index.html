@@ -6,36 +6,106 @@
     <meta name="theme-color" content="#f7f9fd" />
     <title>Spark — Idea-to-reality tracker</title>
     <link rel="icon" href="favicon.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=fbcfed44cdb7" />
   </head>
   <body>
     <section id="gate">
       <div class="auth-card">
-        <div class="brand">
-          <img src="favicon.svg" alt="" />
-          <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
+        <div class="idea-cover">
+          <div class="brand"><img src="favicon.svg" alt="" />Spark</div>
+          <svg viewBox="0 0 380 260" aria-hidden="true" class="sketch">
+            <defs>
+              <linearGradient id="glass" x2=".8" y2="1">
+                <stop stop-color="#fff6a1" />
+                <stop offset="1" stop-color="#ffbc36" />
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M-10 204C82 111 102 244 39 225S98 118 191 176 321 217 305 170 245 192 288 185 348 135 333 82"
+                stroke="#5475d8"
+                stroke-width="2.5"
+                stroke-dasharray="5 8"
+              />
+              <g
+                transform="rotate(-18 175 133)"
+                stroke="#192e65"
+                stroke-width="4"
+              >
+                <path
+                  fill="url(#glass)"
+                  d="M148 168C148 143 114 142 114 99a61 61 0 1 1 122 0c0 43-34 45-34 69Z"
+                />
+                <path stroke="white" stroke-width="8" d="M133 94q2-23 24-33" />
+                <path
+                  d="M167 169l-8-56c-4-22-29 1-5 6q21 4 41 0c24-5-1-28-5-6l-8 56"
+                />
+                <path fill="#264789" d="M160 200a15 15 0 0 0 30 0Z" />
+                <rect
+                  x="146"
+                  y="166"
+                  width="58"
+                  height="18"
+                  rx="8"
+                  fill="#fff"
+                />
+                <rect
+                  x="150"
+                  y="184"
+                  width="50"
+                  height="17"
+                  rx="8"
+                  fill="#a8c7ff"
+                />
+                <path
+                  stroke="#325deb"
+                  stroke-width="5"
+                  d="M175 17V1M117 41l-11-12M93 98H75M116 155l-13 13M233 41l11-12M257 98h18M234 155l13 13"
+                />
+              </g>
+              <g stroke="#19377f" stroke-width="3">
+                <path fill="#fff" d="M272 57l90-31-25 74-22-26-14 8 2-19Z" />
+                <path fill="#507bff" d="M303 63l59-37-47 48-14 8Z" />
+                <path fill="#acc6ff" d="M315 74l47-48-25 74Z" />
+              </g>
+            </g>
+            <path
+              fill="#325deb"
+              d="M49 68q3 19 19 21-16 2-19 21-3-19-19-21 16-2 19-21M258 199q2 13 14 15-12 2-14 15-2-13-14-15 12-2 14-15"
+            />
+            <path
+              fill="#f7a600"
+              d="M78 27q2 11 12 13-10 2-12 13-2-11-12-13 10-2 12-13M347 145q2 14 15 16-13 2-15 16-2-14-15-16 13-2 15-16"
+            />
+          </svg>
+          <div class="idea-copyline">
+            <strong>Ideas in motion.</strong>
+            <p>Capture a thought and follow it from first draft to reality.</p>
+          </div>
         </div>
-        <h1>Sign in to Spark</h1>
-        <form id="login" hidden>
-          <label class="field"
-            >Email<input
-              id="email"
-              type="email"
-              autocomplete="username"
-              required
-          /></label>
-          <label class="field"
-            >Password<input
-              id="password"
-              type="password"
-              autocomplete="current-password"
-              required
-          /></label>
-          <button id="signin" class="primary">Sign in</button>
-        </form>
-        <p id="authMessage" role="status">Opening your workspace…</p>
-        <button id="retry" class="primary" hidden>Retry</button>
-        <button id="leave" class="secondary" hidden>Sign out</button>
+        <div class="credentials">
+          <h1 id="login-title">Sign in to Spark</h1>
+          <form id="login" aria-labelledby="login-title" method="post">
+            <label class="field"
+              >Email<input
+                id="email"
+                type="email"
+                autocomplete="username"
+                required
+            /></label>
+            <label class="field"
+              >Password<input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                required
+            /></label>
+            <button id="signin" class="primary" disabled>Connecting…</button>
+          </form>
+          <p id="authMessage" role="status"></p>
+          <button id="retry" class="primary" hidden>Retry</button>
+          <button id="leave" class="secondary" hidden>Sign out</button>
+        </div>
       </div>
     </section>
     <div id="workspace" hidden>
@@ -48,7 +118,7 @@
       <aside id="sidebar">
         <div class="brand">
           <img src="favicon.svg" alt="" />
-          <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
+          <div>Spark<span>Ideas in motion.</span></div>
         </div>
         <nav id="nav"></nav>
         <div class="sidebar-bottom">
@@ -240,8 +310,18 @@
       </form>
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
-    <script src="seed.js"></script>
-    <script src="backup.js"></script>
-    <script src="app.js"></script>
+    <noscript>Enable JavaScript to sign in to Spark.</noscript>
+    <script>
+      const retrySignIn = document.getElementById("retry");
+      retrySignIn.onclick = () => location.reload();
+      window.sparkStartup = setTimeout(() => {
+        document.getElementById("authMessage").textContent =
+          "Spark could not connect. Check your connection and retry.";
+        retrySignIn.hidden = false;
+      }, 12000);
+    </script>
+    <script src="seed.js?v=bdb13f0e2039"></script>
+    <script src="backup.js?v=72b16f360f71"></script>
+    <script src="app.js?v=4c47defd1f51"></script>
   </body>
 </html>

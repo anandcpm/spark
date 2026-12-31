@@ -96,8 +96,7 @@ async function start() {
       "Spark’s Supabase project has not been configured yet.";
     return;
   }
-  login.hidden = true;
-  message.textContent = "Opening your workspace…";
+  $("#signin").disabled = true;
   try {
     const {
       data: { session },
@@ -109,6 +108,8 @@ async function start() {
       message.textContent = "";
       return;
     }
+    login.hidden = true;
+    message.textContent = "Opening your workspace…";
     account = session.user.id;
     const doc = await loadWorkspace();
     if (account !== session.user.id) return;
@@ -122,18 +123,24 @@ async function start() {
       $("#migrate").hidden = true;
     }
     render();
+    message.textContent = "";
     gate.hidden = true;
     $("#workspace").hidden = false;
   } catch {
     message.textContent =
       "Could not load your ideas. Check the connection and database setup.";
     $("#retry").hidden = $("#leave").hidden = false;
+  } finally {
+    clearTimeout(window.sparkStartup);
+    $("#signin").disabled = false;
+    $("#signin").textContent = "Sign in";
   }
 }
 login.onsubmit = async (e) => {
   e.preventDefault();
   $("#signin").disabled = true;
-  message.textContent = "Signing in…";
+  $("#signin").textContent = "Connecting…";
+  message.textContent = "";
   try {
     const { error } = await db.auth.signInWithPassword({
       email: $("#email").value.trim(),
@@ -147,9 +154,10 @@ login.onsubmit = async (e) => {
       "Sign-in failed. Check your email, password and connection.";
   } finally {
     $("#signin").disabled = false;
+    $("#signin").textContent = "Sign in";
   }
 };
-$("#retry").onclick = () => location.reload();
+
 $("#logout").onclick = $("#leave").onclick = async () => {
   if (saving) return;
   lock();

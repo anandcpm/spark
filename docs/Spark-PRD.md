@@ -1,11 +1,10 @@
 # Spark — Lean PRD
 
-**Spark by Anew — Ideas in motion.**
+**Spark — Ideas in motion.**
 
 | | |
 |---|---|
 | Product category | Idea-to-reality tracker |
-| Portfolio | Anew — Everyday life, reimagined. |
 | Version | 1.3 · December 30, 2026 |
 | Status | Working hosted MVP; next release proposed |
 

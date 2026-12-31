@@ -2,7 +2,7 @@
 
 Version 1.3 · [Product requirements](Spark-PRD.md)
 
-**Spark by Anew — Ideas in motion.**
+**Spark — Ideas in motion.**
 
 ## 1. Repository and scope
 
@@ -62,7 +62,7 @@ Defaults: Personal unless space context selected; Captured unless lane/Realized 
 - Main workspace: heading, primary New idea button, three pastel cards, live overview counts, search, status/sort dropdowns, list/board switch.
 - List: collapsible category groups (fallback to space); title, vision, category, space/status chips, PRD indicator, optional priority, star. Board: six horizontally scrollable lifecycle lanes; click to edit, plus to capture in a stage (no drag-and-drop in MVP).
 - Modal: Title, Space, Category, Status, Priority, Vision, Notes/Lean PRD/Resources tabs; tag input; pin; save/cancel/delete. Save is explicit. PRD template contains problem, target users, proposed solution, MVP scope, success metrics, risks/questions and next steps.
-- Brand: **Spark — Ideas in motion.** Include a subtle “by Anew” signature and a simple lightbulb or spark icon. Keep blue #325deb, text #172139, light sidebar #f7f9fd; pastel Personal blue, Work peach, Business lavender. Responsive and keyboard accessible; clear focus; use native dialog, accessible labels, readable fonts. Avoid decorative complexity.
+- Brand: **Spark — Ideas in motion.** Use a simple lightbulb or spark icon. Keep blue #325deb, text #172139, light sidebar #f7f9fd; pastel Personal blue, Work peach, Business lavender. Responsive and keyboard accessible; clear focus; use native dialog, accessible labels, readable fonts. Avoid decorative complexity.
 
 ## 5. Local development
 
@@ -138,7 +138,7 @@ AI-assisted elaboration, automated scoring/notifications, version history, share
 ## 9. Testing and acceptance checklist
 
 ### Historical P0 regression (browser-only baseline)
-- [ ] Spark brand, title, tagline, portfolio attribution, favicon and export filenames display correctly; original site untouched and storage key unchanged.
+- [ ] Spark brand, title, tagline, favicon and export filenames display correctly; original site untouched and storage key unchanged.
 - [ ] Valid existing stored array loads without seed duplication; empty stored array remains empty.
 - [ ] Create title-only idea in each space, edit summary/category/notes/tags, reload and verify.
 - [ ] Filter/search including PRD content, star, priority sort, category grouping, list/board, status change.
