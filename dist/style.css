@@ -929,12 +929,6 @@ dialog form {
     padding: 11px 14px;
   }
 }
-.brand small {
-  font-size: 11px;
-  letter-spacing: 0;
-  font-weight: 500;
-  color: #586984;
-}
 #gate {
   display: grid;
   place-items: center;
@@ -944,41 +938,90 @@ dialog form {
   grid-template-columns: minmax(0, 1fr);
 }
 .auth-card {
-  width: min(100%, 410px);
+  width: min(100%, 894px);
   background: white;
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 50px #2038700c;
-  border-radius: 24px;
-  padding: 26px;
-}
-.auth-card .brand {
-  margin: 0 0 22px;
-}
-.auth-card .brand img {
-  width: 34px;
-}
-.welcome {
-  display: flex;
-  position: relative;
-  align-items: center;
-  background: #ffede4;
-  border-radius: 17px;
-  height: 116px;
-  padding: 16px;
+  border: 1px solid #dce3f4;
+  box-shadow: 0 18px 64px #20387012;
+  border-radius: 26px;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
 }
-.welcome svg {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 57%;
+.idea-cover {
+  padding: 36px 40px 42px;
+  background:
+    radial-gradient(#cad8fb 0.9px, transparent 1px) 0 0/17px 17px,
+    #eaf0ff;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.welcome h1 {
-  font-size: 24px;
-  max-width: 45%;
-  z-index: 1;
+.idea-cover .brand {
   margin: 0;
-  line-height: 1.1;
+  font-size: 29px;
+}
+.sketch {
+  width: 100%;
+  margin: 26px 0 4px;
+}
+.idea-copyline strong {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -1.5px;
+}
+.idea-copyline p {
+  color: #405275;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  max-width: 32ch;
+}
+.credentials {
+  padding: clamp(32px, 4.5vw, 60px);
+  min-width: 0;
+}
+.credentials h1 {
+  font-size: 27px;
+  letter-spacing: -1px;
+  margin: 0;
+}
+@media (max-width: 740px) {
+  .auth-card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 410px;
+  }
+  .idea-cover {
+    padding: 30px 24px;
+    position: relative;
+    gap: 14px;
+  }
+  .idea-cover .brand {
+    font-size: 26px;
+  }
+  .idea-cover .brand img {
+    width: 33px;
+  }
+  .idea-copyline strong {
+    font-size: 18px;
+    letter-spacing: -0.5px;
+  }
+  .idea-copyline p {
+    display: none;
+  }
+  .sketch {
+    position: absolute;
+    width: 44%;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+  }
+  .credentials {
+    padding: 28px 24px 32px;
+  }
+  .credentials h1 {
+    font-size: 23px;
+  }
 }
 #login,
 #login label {

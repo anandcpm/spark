@@ -1,4 +1,4 @@
-# Spark by Anew
+# Spark
 
 [Open Spark](https://anandcpm.github.io/spark/) · [Deployments](https://github.com/anandcpm/spark/actions/workflows/pages.yml)
 
