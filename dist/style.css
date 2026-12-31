@@ -980,10 +980,14 @@ dialog form {
   padding: clamp(32px, 4.5vw, 60px);
   min-width: 0;
 }
-.credentials h1 {
-  font-size: 27px;
-  letter-spacing: -1px;
-  margin: 0;
+#login-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 @media (max-width: 740px) {
   .auth-card {
@@ -1017,10 +1021,7 @@ dialog form {
     margin: 0;
   }
   .credentials {
-    padding: 28px 24px 32px;
-  }
-  .credentials h1 {
-    font-size: 23px;
+    padding: 30px 24px;
   }
 }
 #login,
@@ -1032,7 +1033,7 @@ dialog form {
 }
 #login {
   gap: 18px;
-  margin-top: 24px;
+  margin: 0;
 }
 #login label {
   font-weight: 600;
