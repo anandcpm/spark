@@ -1,6 +1,6 @@
 # Spark — Engineering Specification & Codex Handoff
 
-Version 1.3 · [Product requirements](Spark-PRD.md)
+Version 1.4 · [Product requirements](Spark-PRD.md)
 
 **Spark — Ideas in motion.**
 
@@ -8,25 +8,20 @@ Version 1.3 · [Product requirements](Spark-PRD.md)
 
 [anandcpm/spark](https://github.com/anandcpm/spark) is public. The repository restores Spark branding and retains the original UI and v1 backup contract. GitHub Pages hosts the [public app](https://anandcpm.github.io/spark/). The original Sites deployment remains independent.
 
-## 2. Last verified hosted source baseline (December 30, 2026)
+## 2. Implementation progress
 
-Static single-page app with no dependency installation or bundler required.
+**Production baseline** — [commit 1e1f677](https://github.com/anandcpm/spark/commit/1e1f677acecdbd240976e4323858b105f126e829). The core tracker and authenticated persistence are live. Section 8 remains a proposal. Further app changes are on hold.
 
-```
-.openai/hosting.json    # ChatGPT Sites project identity and static dist directory
-dist/
-  index.html           # sidebar, space cards, views, modal form and resources
-  style.css            # responsive Tandem-style visual language
-  app.js               # state, rendering, filters, editor, import/export
-  seed.js              # private initial records (never publish in a public repo)
-  favicon.svg          # Current Build icon; replace with Spark brand icon
-```
+| Area | Status | Evidence |
+|---|---|---|
+| Core tracker | Shipped | Three spaces, six stages, grouped list, board, search, PRDs, resources and v1 backups are available. |
+| Private workspaces | Shipped in [PR #1](https://github.com/anandcpm/spark/pull/1) | Dedicated Supabase project with administrator-created email/password accounts. Public registration and anonymous sign-in are disabled. An anonymous workspace read returned HTTP 401. |
+| Sign-in and branding | Shipped in [PR #2](https://github.com/anandcpm/spark/pull/2) | Spark illustration, centered sign-in form, accessible heading, startup retry and versioned asset URLs. [Pages deployment](https://github.com/anandcpm/spark/actions/runs/52873390966) succeeded. All six served assets matched the merge commit. |
+| Legacy migration | Verified in production | Imported four ideas with two PRD drafts into an empty signed-in workspace. After reload, all 11 editable fields on each record matched the source, including full PRD text. The source contained no attachments. |
 
-- Browser: plain HTML/CSS/JavaScript; no server endpoints, authentication SDK, backend database or AI API.
-- The original Sites deployment is owner-private; browser localStorage persists records on the current origin.
-- Internal key: `spark-ideas-v1` — KEEP EXACTLY for rebrand compatibility. The key is implementation detail, not a brand label.
-- Initial data from `window.SPARK_SEED`; existing valid stored arrays (including empty arrays) take precedence. Export before clearing browser data.
-- Existing backup envelope: `{ "version": 1, "ideas": [...] }`; import also accepts bare arrays and merges by ID. Both old Spark and Build JSON backups must remain importable in Spark.
+### Legacy compatibility
+
+The original Build site used browser storage. Production Spark reads and saves the signed-in account’s workspace through Supabase. The legacy key `spark-ideas-v1` is used for optional same-origin migration. The public seed is empty. For a different origin, transfer records via a private JSON export as described in section 7. Keep both bare arrays and `{ "version": 1, "ideas": [...] }` importable.
 
 ## 3. Data contract (current)
 
@@ -76,7 +71,7 @@ Pages serves the static client. Spark uses its own Supabase project. Email/passw
 
 Apply [setup.sql](../database/setup.sql) separately. Direct table grants are revoked and RLS is enabled with no client policies. Only authenticated users can call spark_read and spark_save. The functions run with a fixed empty search path and determine the owner exclusively from auth.uid(). A private row contains one complete JSON array and a random revision. A mismatched revision rejects the whole change. No cloud failure falls back to local data.
 
-The document design keeps imports and attachments atomic. It transfers the entire array per save and is intended for small personal workspaces. Reload to refresh across devices. Keep public sign-ups and anonymous sign-ins disabled. Have an administrator create a confirmed account and verify two-user isolation before merging.
+The document design keeps imports and attachments atomic. It transfers the entire array per save and is intended for small personal workspaces. Reload to refresh across devices. Keep public sign-ups and anonymous sign-ins disabled. Administrators create confirmed accounts. See section 9 for remaining verification.
 
 ### Deployment and rollback
 
@@ -95,7 +90,7 @@ See [GitHub Pages publishing sources and plan requirements](https://docs.github.
 3. Reload and compare counts by space, IDs, PRDs, links and downloaded attachments. Export again and test restoration in a fresh profile. Keep the original data until verified.
 4. Sign in on a second device, reload and confirm the same data. Check stale writes are rejected and signing out hides the workspace. Keep the source backup until verified.
 
-## 8. Proposed P2 — idea-to-reality enhancements
+## 8. Proposed P2 — idea-to-reality enhancements (on hold)
 
 Spark must evolve beyond storing notes. Keep capture friction low: all the following fields are optional; stage changes never force completion data.
 
@@ -137,23 +132,20 @@ AI-assisted elaboration, automated scoring/notifications, version history, share
 
 ## 9. Testing and acceptance checklist
 
-### Historical P0 regression (browser-only baseline)
-- [ ] Spark brand, title, tagline, favicon and export filenames display correctly; original site untouched and storage key unchanged.
-- [ ] Valid existing stored array loads without seed duplication; empty stored array remains empty.
-- [ ] Create title-only idea in each space, edit summary/category/notes/tags, reload and verify.
-- [ ] Filter/search including PRD content, star, priority sort, category grouping, list/board, status change.
-- [ ] Create/modify/download Markdown PRD; verify synthetic drafts survive a round trip.
-- [ ] Add/remove/download allowed attachment; reject oversized file; quota failure shows warning and retains previous data.
-- [ ] Export/import JSON preserves records; old Spark and Build backups import; invalid backup does not overwrite data.
-- [ ] Confirm delete and cancel; verify mobile navigation, narrow layout, keyboard focus and form labels.
-- [ ] No personal or work content in public assets, logs or tests.
+### Verification completed
 
-### P1 release gate
-- [ ] Confirm the repository and published app are public.
-- [ ] Verify only the intended static assets are published, with no private records.
-- [ ] Test HTTPS, project-path asset loading, refresh and mobile navigation.
-- [ ] Exercise P0 with synthetic data and verify storage survives a redeploy.
-- [ ] Test backup restoration in another profile, invalid imports, quota failure and rollback.
+- [x] Verified the production release, signed-in import and persistence after reload as recorded in section 2.
+- [x] Ran `npm test` against the production baseline. Asset version checks, legacy backup restoration and invalid batch rejection passed.
+- [x] Local PGlite tests passed for anonymous denial, restricted direct table access, separate account workspaces, duplicate rejection and stale writes.
+
+The [Pages workflow](../.github/workflows/pages.yml) runs `node --test` against the checked-in assets. The separate PGlite checks run through `npm test` locally. A successful Pages deployment alone does not establish database isolation.
+
+### Remaining verification
+
+- [ ] Use two independent test accounts to verify isolation against hosted Supabase.
+- [ ] Verify a second device sees saved changes after reload and that a stale edit cannot overwrite a newer save.
+- [ ] Check sign-out, session expiry and recovery after an interrupted save.
+- [ ] Restore a synthetic backup with attachments in a fresh profile and compare IDs, timestamps, file contents and PRDs.
 
 ### P2 release gate
 - [ ] Existing title-only, notes-only and PRD-heavy ideas remain editable.
