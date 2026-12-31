@@ -10,7 +10,7 @@ Use Node 24. Run `npm ci`, `npm test` and `npm run build`. Serve with `python3 -
 
 ## Supabase setup
 
-Use a dedicated project, separate from Tandem. The checked-in configuration points to Spark. For a new environment run [database/setup.sql](database/setup.sql) in SQL Editor and replace only the public URL and publishable key in src/settings.js. Rebuild. Never commit passwords, service keys or backups. Configure email/password auth and create confirmed users under Authentication → Users. For invitation-only use, disable public sign-ups in Sign In / Providers before release. Hiding signup controls alone does not restrict registration.
+Use a dedicated project, separate from Tandem. The checked-in configuration points to Spark. For a new environment run [database/setup.sql](database/setup.sql) in SQL Editor and replace only the public URL and publishable key in src/settings.js. Rebuild. Never commit passwords, service keys or backups. Configure email/password auth and create confirmed users under Authentication → Users. Spark requires admin-created accounts. Keep public sign-ups and anonymous sign-ins disabled in Sign In / Providers. Hiding signup controls alone does not restrict registration.
 
 ## Migration
 

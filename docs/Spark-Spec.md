@@ -76,7 +76,7 @@ Pages serves the static client. Spark uses its own Supabase project. Email/passw
 
 Apply [setup.sql](../database/setup.sql) separately. Direct table grants are revoked and RLS is enabled with no client policies. Only authenticated users can call spark_read and spark_save. The functions run with a fixed empty search path and determine the owner exclusively from auth.uid(). A private row contains one complete JSON array and a random revision. A mismatched revision rejects the whole change. No cloud failure falls back to local data.
 
-The document design keeps imports and attachments atomic. It transfers the entire array per save and is intended for small personal workspaces. Reload to refresh across devices. Confirm enrollment policy, create a confirmed account and verify two-user isolation before merging.
+The document design keeps imports and attachments atomic. It transfers the entire array per save and is intended for small personal workspaces. Reload to refresh across devices. Keep public sign-ups and anonymous sign-ins disabled. Have an administrator create a confirmed account and verify two-user isolation before merging.
 
 ### Deployment and rollback
 
