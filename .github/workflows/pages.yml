@@ -29,7 +29,7 @@ jobs:
           test "$(cat dist/seed.js)" = "window.SPARK_SEED = [];"
           test "$(wc -l < dist/seed.js)" -eq 1
           mkdir site
-          cp dist/{index.html,style.css,app.js,backup.js,seed.js,favicon.svg} site/
+          cp dist/{index.html,style.css,app.js,backup.js,seed.js,favicon.svg,favicon.png,apple-touch-icon.png,og-image.png} site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

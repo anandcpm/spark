@@ -19,3 +19,9 @@ Export JSON from the original site before switching. Sign in to the target accou
 Reload to see writes from another device. If another session saved first, copy pending edits, reload and reapply them. Keep periodic JSON backups private. The current design sends the whole workspace including attachments on each save, so keep files small (1 MiB per file).
 
 See the [engineering spec](docs/Spark-Spec.md) for release and privacy details.
+
+## Link previews
+
+Share https://anandcpm.github.io/spark/ after deployment. Paste the URL into a new iMessage and WhatsApp chat and wait for the card. In Slack, post it in a private test channel with link previews enabled. In [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/), inspect the same URL. Check the title, description where supported, and logo and headline in wide and square crops. Platforms may cache older previews or suppress them in privacy settings.
+
+The initial HTML head supplies the metadata. Keep the 1200 × 630 preview and both PNG icons in `dist/` and the Pages workflow allowlist. Use only fictional examples. Run `node --test` before publishing.
