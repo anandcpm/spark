@@ -1,0 +1,50 @@
+name: Deploy Spark
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check static app and run tests
+        run: |
+          for file in dist/*.js; do node --check "$file"; done
+          node --test
+          test "$(cat dist/seed.js)" = "window.SPARK_SEED = [];"
+          test "$(wc -l < dist/seed.js)" -eq 1
+          mkdir site
+          cp dist/{index.html,style.css,app.js,backup.js,seed.js,favicon.svg} site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
