@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f9fd" />
     <title>Spark — Idea-to-reality tracker</title>
     <link rel="icon" href="favicon.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=027e13c7696b" />
   </head>
   <body>
     <section id="gate">
@@ -15,8 +15,46 @@
           <img src="favicon.svg" alt="" />
           <div>Spark <small>by Anew</small><span>Ideas in motion.</span></div>
         </div>
-        <h1>Sign in to Spark</h1>
-        <form id="login" hidden>
+        <div class="welcome">
+          <h1>Welcome back</h1>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <circle cx="129" cy="45" r="21" fill="#ffaf78" />
+            <path
+              fill="white"
+              opacity=".85"
+              d="M48 44q0-6 10-6q6-17 21-4q12-1 13 10ZM154 31q0-6 9-6q8-15 19 1q8-1 9 5Z"
+            />
+            <path fill="#ffc7aa" d="M0 120Q60 69 129 88Q166 68 200 70V120Z" />
+            <g fill="#ef8968">
+              <ellipse cx="64" cy="84" rx="10" ry="26" />
+              <ellipse cx="175" cy="65" rx="10" ry="26" />
+              <ellipse cx="188" cy="84" rx="10" ry="26" />
+            </g>
+            <path
+              stroke="#b45042"
+              stroke-width="2"
+              d="M64 67v48M175 67v48M188 67v48"
+            />
+            <path fill="#ffb087" d="M77 109V74l30-29h25l26 30v34Z" />
+            <path fill="#fff7dd" d="M77 109V74l30-29 28 29v35Z" />
+            <path fill="#b64941" d="M106 43h30l29 34h-32Z" />
+            <path
+              fill="none"
+              stroke="#e76046"
+              stroke-width="6"
+              d="M71 78l35-35 31 35"
+            />
+            <path
+              fill="#763f48"
+              d="M99 109V91a7 7 0 0114 0v18ZM101 64h10v10h-10ZM141 83h9v11h-9Z"
+            />
+            <path
+              fill="#e67359"
+              d="M27 120q13-18 28-13q15-29 36 2l48-1q7-20 25-9q16-14 36-9v30Z"
+            />
+          </svg>
+        </div>
+        <form id="login" method="post">
           <label class="field"
             >Email<input
               id="email"
@@ -31,9 +69,9 @@
               autocomplete="current-password"
               required
           /></label>
-          <button id="signin" class="primary">Sign in</button>
+          <button id="signin" class="primary" disabled>Connecting…</button>
         </form>
-        <p id="authMessage" role="status">Opening your workspace…</p>
+        <p id="authMessage" role="status"></p>
         <button id="retry" class="primary" hidden>Retry</button>
         <button id="leave" class="secondary" hidden>Sign out</button>
       </div>
@@ -240,8 +278,18 @@
       </form>
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
-    <script src="seed.js"></script>
-    <script src="backup.js"></script>
-    <script src="app.js"></script>
+    <noscript>Enable JavaScript to sign in to Spark.</noscript>
+    <script>
+      const retrySignIn = document.getElementById("retry");
+      retrySignIn.onclick = () => location.reload();
+      window.sparkStartup = setTimeout(() => {
+        document.getElementById("authMessage").textContent =
+          "Spark could not connect. Check your connection and retry.";
+        retrySignIn.hidden = false;
+      }, 12000);
+    </script>
+    <script src="seed.js?v=bdb13f0e2039"></script>
+    <script src="backup.js?v=72b16f360f71"></script>
+    <script src="app.js?v=4c47defd1f51"></script>
   </body>
 </html>
